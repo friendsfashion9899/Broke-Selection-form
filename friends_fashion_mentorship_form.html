@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friends Fashion — Personal Mentorship Form</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f2a4a;
+    --navy-mid: #1a3d6b;
+    --gold: #c9952a;
+    --gold-light: #f5d98a;
+    --cream: #faf7f2;
+    --white: #ffffff;
+    --text: #1a1a2e;
+    --text-muted: #6b7280;
+    --border: #e2d9cc;
+    --error: #dc2626;
+    --success: #16a34a;
+    --shadow: 0 4px 24px rgba(15,42,74,0.10);
+    --shadow-lg: 0 12px 48px rgba(15,42,74,0.16);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* BG Pattern */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(201,149,42,0.06) 0%, transparent 50%),
+      radial-gradient(circle at 85% 80%, rgba(15,42,74,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 16px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    padding: 40px 32px 32px;
+    margin: 0 -16px;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 0;
+    height: 32px;
+    background: var(--cream);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .header-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.01em;
+    margin-bottom: 2px;
+  }
+  .header-sub {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--gold-light);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .header-title {
+    font-size: 17px;
+    font-weight: 500;
+    color: var(--gold-light);
+    line-height: 1.5;
+  }
+  .header-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 6px;
+    line-height: 1.6;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    padding: 24px 0 8px;
+  }
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .progress-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--navy-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .progress-count {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  .progress-track {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--navy), var(--gold));
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    width: 20%;
+  }
+
+  /* ── STEP DOTS ── */
+  .dots-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .dot {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--border);
+    transition: background 0.3s;
+  }
+  .dot.done { background: var(--navy); }
+  .dot.active { background: var(--gold); }
+
+  /* ── SECTION ── */
+  .section {
+    display: none;
+    animation: fadeSlide 0.35s ease;
+  }
+  .section.active { display: block; }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    margin: 28px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-badge {
+    background: var(--navy);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+  .q-card:focus-within {
+    border-color: var(--navy-mid);
+    box-shadow: var(--shadow-lg);
+  }
+  .q-num {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .q-text {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .q-text .req { color: var(--error); margin-left: 2px; }
+  .q-hint {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 12px;
+    padding: 8px 10px;
+    background: rgba(201,149,42,0.06);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  /* ── INPUTS ── */
+  input[type="text"],
+  input[type="email"],
+  textarea,
+  select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--navy-mid);
+    background: var(--white);
+  }
+  textarea { min-height: 100px; resize: vertical; line-height: 1.6; }
+
+  /* ── MCQ OPTIONS ── */
+  .opts { display: flex; flex-direction: column; gap: 8px; }
+  .opt {
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--cream);
+    transition: all 0.18s;
+    line-height: 1.5;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .opt:hover { border-color: var(--navy-mid); background: rgba(15,42,74,0.04); }
+  .opt.selected {
+    border-color: var(--navy);
+    background: var(--navy);
+    color: var(--white);
+    font-weight: 500;
+  }
+  .opt.selected::before { content: '✓  '; }
+
+  /* ── SCALE ── */
+  .scale-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .scale-row { display: flex; gap: 8px; }
+  .scale-btn {
+    flex: 1;
+    height: 48px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--cream);
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: all 0.18s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .scale-btn:hover { border-color: var(--navy-mid); color: var(--navy); }
+  .scale-btn.selected {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+  .scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  /* ── CHECKBOX ── */
+  .checkbox-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    background: var(--cream);
+    transition: border-color 0.18s;
+  }
+  .checkbox-wrap.selected { border-color: var(--navy); background: rgba(15,42,74,0.04); }
+  .checkbox-wrap input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    accent-color: var(--navy);
+    cursor: pointer;
+  }
+  .checkbox-label {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  /* ── ERROR ── */
+  .err-msg {
+    font-size: 12px;
+    color: var(--error);
+    margin-top: 6px;
+    display: none;
+    align-items: center;
+    gap: 4px;
+  }
+  .err-msg.show { display: flex; }
+
+  /* ── NAVIGATION ── */
+  .nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    gap: 12px;
+  }
+  .btn {
+    padding: 13px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.18s;
+    border: none;
+    letter-spacing: 0.02em;
+  }
+  .btn-back {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1.5px solid var(--border);
+  }
+  .btn-back:hover { border-color: var(--navy-mid); color: var(--navy); }
+  .btn-next {
+    background: var(--navy);
+    color: var(--white);
+    flex: 1;
+    max-width: 260px;
+    margin-left: auto;
+  }
+  .btn-next:hover { background: var(--navy-mid); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(15,42,74,0.25); }
+  .btn-next:active { transform: translateY(0); }
+  .btn-next:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  /* ── SUCCESS ── */
+  .success-wrap {
+    display: none;
+    text-align: center;
+    padding: 48px 24px;
+  }
+  .success-wrap.show { display: block; animation: fadeSlide 0.4s ease; }
+  .success-icon {
+    width: 72px;
+    height: 72px;
+    background: var(--navy);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 30px;
+  }
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .success-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 360px;
+    margin: 0 auto 24px;
+  }
+  .success-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: left;
+    box-shadow: var(--shadow);
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .success-card-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .summary-row:last-child { border-bottom: none; }
+  .summary-key { color: var(--text-muted); }
+  .summary-val { font-weight: 500; color: var(--navy); text-align: right; max-width: 60%; }
+
+  /* ── SUBMITTING STATE ── */
+  .submitting-msg {
+    display: none;
+    text-align: center;
+    padding: 48px 24px;
+  }
+  .submitting-msg.show { display: block; }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 3px solid var(--border);
+    border-top-color: var(--navy);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* ── MOBILE ── */
+  @media (max-width: 480px) {
+    .header { padding: 32px 20px 28px; }
+    .header-brand { font-size: 22px; }
+    .q-card { padding: 16px; }
+    .scale-btn { height: 44px; font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-brand">Friends Fashion</div>
+  <div class="header-sub">Powered by Krishna</div>
+  <div class="header-title">Personal Mentorship — Selection Form</div>
+  <div class="header-desc">Yeh form bilkul apne mann se bharein. Sahi ya galat koi answer nahi hota — sachchi baat hi aapko aage le jaayegi.</div>
+</div>
+
+<div class="container">
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <div class="progress-label" id="progress-label">Basic Info</div>
+      <div class="progress-count" id="progress-count">1 / 6</div>
+    </div>
+    <div class="progress-track"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="dots-row" id="dots-row">
+      <div class="dot active" id="dot-0"></div>
+      <div class="dot" id="dot-1"></div>
+      <div class="dot" id="dot-2"></div>
+      <div class="dot" id="dot-3"></div>
+      <div class="dot" id="dot-4"></div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════ -->
+  <!-- SECTION 0: BASIC INFO           -->
+  <!-- ════════════════════════════════ -->
+  <div class="section active" id="sec-0">
+    <div class="section-header">
+      <span class="section-badge">Basic Info</span>
+      <span class="section-title">Aapke baare mein</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Field 01</div>
+      <div class="q-text">Aapka poora naam <span class="req">*</span></div>
+      <input type="text" id="f-naam" placeholder="Apna poora naam likhein..." autocomplete="name">
+      <div class="err-msg" id="e-naam">⚠ Naam zaroori hai</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Field 02</div>
+      <div class="q-text">Aapki position / designation <span class="req">*</span></div>
+      <input type="text" id="f-position" placeholder="e.g. Salesman, Helper, Billing Staff...">
+      <div class="err-msg" id="e-position">⚠ Position zaroori hai</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Field 03</div>
+      <div class="q-text">Aap kaunse division mein hain? <span class="req">*</span></div>
+      <div class="opts" id="opts-division">
+        <div class="opt" onclick="pick('division','Kids Division',this)">Kids Division</div>
+        <div class="opt" onclick="pick('division','Mens Division',this)">Mens Division</div>
+        <div class="opt" onclick="pick('division','Dono',this)">Dono</div>
+      </div>
+      <div class="err-msg" id="e-division">⚠ Division chunna zaroori hai</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Field 04</div>
+      <div class="q-text">Company mein aapko kitna samay ho gaya hai? <span class="req">*</span></div>
+      <div class="opts" id="opts-tenure">
+        <div class="opt" onclick="pick('tenure','0–1 saal',this)">0–1 saal</div>
+        <div class="opt" onclick="pick('tenure','1–3 saal',this)">1–3 saal</div>
+        <div class="opt" onclick="pick('tenure','3–5 saal',this)">3–5 saal</div>
+        <div class="opt" onclick="pick('tenure','5+ saal',this)">5+ saal</div>
+      </div>
+      <div class="err-msg" id="e-tenure">⚠ Tenure chunna zaroori hai</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════ -->
+  <!-- SECTION 1: SELF AWARENESS       -->
+  <!-- ════════════════════════════════ -->
+  <div class="section" id="sec-1">
+    <div class="section-header">
+      <span class="section-badge">Section 1 / 4</span>
+      <span class="section-title">Apne Aap Ko Jaanno</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 01</div>
+      <div class="q-text">Abhi is waqt aap khud ko kahan dekhte ho? <span class="req">*</span></div>
+      <div class="q-hint">Honestly socho — koi judgment nahi hai. Apni current situation bataao.</div>
+      <div class="opts" id="opts-q1level">
+        <div class="opt" onclick="pick('q1level','Audience',this)">Audience — na khud badhta hoon, na doosron ko badhne deta hoon</div>
+        <div class="opt" onclick="pick('q1level','Brock Level 1',this)">Brock Level 1 — Josh bahut hai, hosh thoda kam</div>
+        <div class="opt" onclick="pick('q1level','Brock Level 2',this)">Brock Level 2 — Seekhne ko tayyar hoon, surrender mode mein</div>
+        <div class="opt" onclick="pick('q1level','Coach',this)">Coach ban raha / rahi hoon</div>
+      </div>
+      <div class="err-msg" id="e-q1level">⚠ Ek option chunna zaroori hai</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 01 (b)</div>
+      <div class="q-text">Apni choice ka ek real example do — koi specific situation jo prove kare. <span class="req">*</span></div>
+      <div class="q-hint">Sirf ek line nahi — 3-4 line mein likho. Real moment chahiye.</div>
+      <textarea id="f-q1b" placeholder="Koi specific situation jab aapne yeh feel kiya..."></textarea>
+      <div class="err-msg" id="e-q1b">⚠ Example likhna zaroori hai</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 02</div>
+      <div class="q-text">Ek aisi situation bataao jab aapne kuch galat kiya — aur aapne usse kaise handle kiya? <span class="req">*</span></div>
+      <div class="q-hint">Seedha bolo — badhaa chadha ke nahi, na chhupa ke. Accountability dikhao.</div>
+      <textarea id="f-q2" placeholder="Kya hua, aapne kya kiya, aur kya seekha..."></textarea>
+      <div class="err-msg" id="e-q2">⚠ Yeh field zaroori hai</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════ -->
+  <!-- SECTION 2: GROWTH INTENT        -->
+  <!-- ════════════════════════════════ -->
+  <div class="section" id="sec-2">
+    <div class="section-header">
+      <span class="section-badge">Section 2 / 4</span>
+      <span class="section-title">Growth Ki Niyat</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 03</div>
+      <div class="q-text">Agle 6 mahine mein aap apni job mein kya change karna chahte ho? <span class="req">*</span></div>
+      <div class="q-hint">Sirf "better karna hai" nahi — specific bolo. Kya skill, kya result, kya badlav chahiye?</div>
+      <textarea id="f-q3" placeholder="e.g. Mera conversion rate 60% se 80% tak le jaana chahta hoon kyunki..."></textarea>
+      <div class="err-msg" id="e-q3">⚠ Yeh field zaroori hai</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 04</div>
+      <div class="q-text">Agar aapko personally mentor kiya jaaye — aap company ke liye kya differently karoge? <span class="req">*</span></div>
+      <div class="q-hint">Sirf apne liye nahi — company ke liye bhi sochna hai. Ek concrete cheez bataao.</div>
+      <textarea id="f-q4" placeholder="Company ke liye ek concrete cheez jo main differently karunga/karungi..."></textarea>
+      <div class="err-msg" id="e-q4">⚠ Yeh field zaroori hai</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════ -->
+  <!-- SECTION 3: COMPANY CONNECTION   -->
+  <!-- ════════════════════════════════ -->
+  <div class="section" id="sec-3">
+    <div class="section-header">
+      <span class="section-badge">Section 3 / 4</span>
+      <span class="section-title">Company Se Connection</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 05</div>
+      <div class="q-text">Friends Fashion mein kaam karte hue sabse zyada kya achha lagta hai? Aur ek cheez jo aur better ho sakti hai? <span class="req">*</span></div>
+      <div class="q-hint">Dono parts ka jawab dena zaroori hai — sirf positive ya sirf negative nahi.</div>
+      <textarea id="f-q5" placeholder="Achha kya lagta hai:&#10;&#10;Better kya ho sakta hai:"></textarea>
+      <div class="err-msg" id="e-q5">⚠ Yeh field zaroori hai</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 06 (a)</div>
+      <div class="q-text">Customer ke saath apna experience 1 se 5 mein rate karo. <span class="req">*</span></div>
+      <div class="q-hint">1 = Improvement chahiye &nbsp;|&nbsp; 5 = Bahut achha</div>
+      <div class="scale-wrap">
+        <div class="scale-row" id="scale-q6">
+          <button class="scale-btn" onclick="scaleClick('q6',this,1)">1</button>
+          <button class="scale-btn" onclick="scaleClick('q6',this,2)">2</button>
+          <button class="scale-btn" onclick="scaleClick('q6',this,3)">3</button>
+          <button class="scale-btn" onclick="scaleClick('q6',this,4)">4</button>
+          <button class="scale-btn" onclick="scaleClick('q6',this,5)">5</button>
+        </div>
+        <div class="scale-labels"><span>Improvement chahiye</span><span>Bahut achha</span></div>
+      </div>
+      <div class="err-msg" id="e-q6scale">⚠ Rating dena zaroori hai</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 06 (b)</div>
+      <div class="q-text">Ek aisi real situation bataao jo aapki rating prove kare. <span class="req">*</span></div>
+      <div class="q-hint">Sirf rating nahi — real example dena zaroori hai. Warna rating ka koi matlab nahi.</div>
+      <textarea id="f-q6b" placeholder="Ek real situation jab aapne customer ko best experience diya..."></textarea>
+      <div class="err-msg" id="e-q6b">⚠ Example likhna zaroori hai</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════ -->
+  <!-- SECTION 4: READINESS + OPEN     -->
+  <!-- ════════════════════════════════ -->
+  <div class="section" id="sec-4">
+    <div class="section-header">
+      <span class="section-badge">Section 4 / 4</span>
+      <span class="section-title">Readiness & Khuli Baat</span>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 07 (a)</div>
+      <div class="q-text">In teeno mein se kaunsi cheez aapko sabse mushkil lagti hai? <span class="req">*</span></div>
+      <div class="q-hint">Jo "sab easy hai" bolega — woh honest nahi hai. Sachchi baat batao.</div>
+      <div class="opts" id="opts-q7">
+        <div class="opt" onclick="pick('q7','Public mein bolna',this)">Public mein bolna / sabke saamne present karna</div>
+        <div class="opt" onclick="pick('q7','Feedback lena',this)">Senior se feedback lena aur usse genuinely accept karna</div>
+        <div class="opt" onclick="pick('q7','Comfort zone',this)">Comfort zone se bahar jaana — naya kaam karna</div>
+      </div>
+      <div class="err-msg" id="e-q7">⚠ Ek option chunna zaroori hai</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 07 (b)</div>
+      <div class="q-text">Kyun mushkil lagta hai — apni actual experience ke basis pe bolo. <span class="req">*</span></div>
+      <textarea id="f-q7b" placeholder="Koi real situation ya feeling jo explain kare kyun yeh mushkil hai..."></textarea>
+      <div class="err-msg" id="e-q7b">⚠ Yeh field zaroori hai</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 08</div>
+      <div class="q-text">Aapki zindagi mein ek aisa waqt bataao jab aapne kuch mushkil achieve kiya. <span class="req">*</span></div>
+      <div class="q-hint">Kya hua — aapne kya kiya — kya seekha. Job se related ya personal, kuch bhi chalega.</div>
+      <textarea id="f-q8" placeholder="Kya hua:&#10;&#10;Aapne kya kiya:&#10;&#10;Kya seekha:"></textarea>
+      <div class="err-msg" id="e-q8">⚠ Yeh field zaroori hai</div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Question 09</div>
+      <div class="q-text">Koi ek sawaal jo aap Vikram sir se poochna chahte ho — ya koi baat jo share karna chahte ho?</div>
+      <div class="q-hint">Yeh space aapka hai. Jo yahan honest hoga — woh kahin bhi honest hoga. (Optional)</div>
+      <textarea id="f-q9" placeholder="Khul ke likhein — koi bhi baat..."></textarea>
+    </div>
+
+    <div class="q-card">
+      <div class="q-num">Declaration</div>
+      <div class="q-text">Confirm karo <span class="req">*</span></div>
+      <label class="checkbox-wrap" id="decl-wrap" onclick="toggleDecl()">
+        <input type="checkbox" id="f-decl" onclick="event.stopPropagation(); toggleDecl()">
+        <span class="checkbox-label">Main yeh form sachchi niyat se bhara hun. Main apni growth ke liye genuinely tayyar hun aur Friends Fashion ki values ko samajhta / samajhti hun.</span>
+      </label>
+      <div class="err-msg" id="e-decl">⚠ Declaration confirm karna zaroori hai</div>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════ -->
+  <!-- SUBMITTING                       -->
+  <!-- ════════════════════════════════ -->
+  <div class="submitting-msg" id="submitting-msg">
+    <div class="spinner"></div>
+    <div style="font-size:15px; font-weight:500; color:var(--navy);">Submit ho raha hai...</div>
+    <div style="font-size:13px; color:var(--text-muted); margin-top:6px;">Please wait, band mat karo.</div>
+  </div>
+
+  <!-- ════════════════════════════════ -->
+  <!-- SUCCESS                          -->
+  <!-- ════════════════════════════════ -->
+  <div class="success-wrap" id="success-wrap">
+    <div class="success-icon">✓</div>
+    <div class="success-title">Form Submit Ho Gaya!</div>
+    <div class="success-sub">Aapka response Vikram sir tak pahunch gaya hai. Mehnat se bharne ke liye bahut shukriya. 🙏</div>
+    <div class="success-card">
+      <div class="success-card-title">Aapka Summary</div>
+      <div id="summary-content"></div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION -->
+  <div class="nav" id="nav-bar">
+    <button class="btn btn-back" id="btn-back" onclick="goBack()" style="display:none;">← Wapas</button>
+    <button class="btn btn-next" id="btn-next" onclick="goNext()">Aage Chalein →</button>
+  </div>
+
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════
+// ⚠️  YAHAN APNA GOOGLE APPS SCRIPT URL DAALO
+//     Script deploy karne ke baad jo URL milega
+//     woh neeche paste karo
+// ══════════════════════════════════════════════════════
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-HyMFlUfF6WqFi2MN0_2LKFGecUR1QrubEXdodZ4T6ofq36FGcYi3QFPMnAjz0Ogc/exec';
+// ══════════════════════════════════════════════════════
+
+const data = {};
+let currentStep = 0;
+const TOTAL_STEPS = 5;
+const LABELS = [
+  'Basic Info',
+  'Section 1 — Self Awareness',
+  'Section 2 — Growth Ki Niyat',
+  'Section 3 — Company Connection',
+  'Section 4 — Readiness & Commitment'
+];
+
+// ── MCQ / Scale helpers ──────────────────────────────
+function pick(key, val, el) {
+  data[key] = val;
+  el.closest('.opts').querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  hideErr('e-' + key);
+  hideErr('e-' + key + 'level');
+}
+
+function scaleClick(key, el, val) {
+  data[key] = val;
+  document.querySelectorAll('#scale-' + key + ' .scale-btn').forEach(b => b.classList.remove('selected'));
+  el.classList.add('selected');
+  hideErr('e-' + key + 'scale');
+}
+
+function toggleDecl() {
+  const cb = document.getElementById('f-decl');
+  const wrap = document.getElementById('decl-wrap');
+  cb.checked = !cb.checked;
+  wrap.classList.toggle('selected', cb.checked);
+  data.decl = cb.checked;
+  hideErr('e-decl');
+}
+
+function hideErr(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('show');
+}
+function showErr(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('show');
+}
+
+// ── Validation ───────────────────────────────────────
+function validate(step) {
+  let ok = true;
+
+  if (step === 0) {
+    const naam = document.getElementById('f-naam').value.trim();
+    const pos  = document.getElementById('f-position').value.trim();
+    if (!naam)           { showErr('e-naam');     ok = false; } else { data.naam = naam; }
+    if (!pos)            { showErr('e-position'); ok = false; } else { data.position = pos; }
+    if (!data.division)  { showErr('e-division'); ok = false; }
+    if (!data.tenure)    { showErr('e-tenure');   ok = false; }
+  }
+
+  if (step === 1) {
+    const q1b = document.getElementById('f-q1b').value.trim();
+    const q2  = document.getElementById('f-q2').value.trim();
+    if (!data.q1level)   { showErr('e-q1level'); ok = false; }
+    if (!q1b)            { showErr('e-q1b');     ok = false; } else { data.q1b = q1b; }
+    if (!q2)             { showErr('e-q2');      ok = false; } else { data.q2 = q2; }
+  }
+
+  if (step === 2) {
+    const q3 = document.getElementById('f-q3').value.trim();
+    const q4 = document.getElementById('f-q4').value.trim();
+    if (!q3) { showErr('e-q3'); ok = false; } else { data.q3 = q3; }
+    if (!q4) { showErr('e-q4'); ok = false; } else { data.q4 = q4; }
+  }
+
+  if (step === 3) {
+    const q5  = document.getElementById('f-q5').value.trim();
+    const q6b = document.getElementById('f-q6b').value.trim();
+    if (!q5)      { showErr('e-q5');      ok = false; } else { data.q5 = q5; }
+    if (!data.q6) { showErr('e-q6scale'); ok = false; }
+    if (!q6b)     { showErr('e-q6b');     ok = false; } else { data.q6b = q6b; }
+  }
+
+  if (step === 4) {
+    const q7b = document.getElementById('f-q7b').value.trim();
+    const q8  = document.getElementById('f-q8').value.trim();
+    if (!data.q7)  { showErr('e-q7');   ok = false; }
+    if (!q7b)      { showErr('e-q7b');  ok = false; } else { data.q7b = q7b; }
+    if (!q8)       { showErr('e-q8');   ok = false; } else { data.q8 = q8; }
+    if (!data.decl){ showErr('e-decl'); ok = false; }
+    data.q9 = document.getElementById('f-q9').value.trim();
+  }
+
+  return ok;
+}
+
+// ── UI Update ────────────────────────────────────────
+function updateUI() {
+  document.querySelectorAll('.section').forEach((s, i) => {
+    s.classList.toggle('active', i === currentStep);
+  });
+  const pct = Math.round(((currentStep + 1) / TOTAL_STEPS) * 100);
+  document.getElementById('progress-bar').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = LABELS[currentStep] || '';
+  document.getElementById('progress-count').textContent = (currentStep + 1) + ' / ' + TOTAL_STEPS;
+
+  for (let i = 0; i < TOTAL_STEPS; i++) {
+    const dot = document.getElementById('dot-' + i);
+    if (!dot) continue;
+    dot.classList.remove('active', 'done');
+    if (i < currentStep) dot.classList.add('done');
+    else if (i === currentStep) dot.classList.add('active');
+  }
+
+  const btnBack = document.getElementById('btn-back');
+  const btnNext = document.getElementById('btn-next');
+  btnBack.style.display = currentStep > 0 ? 'block' : 'none';
+  btnNext.textContent = currentStep === TOTAL_STEPS - 1 ? 'Submit Karo ✓' : 'Aage Chalein →';
+}
+
+// ── Navigation ───────────────────────────────────────
+function goNext() {
+  if (!validate(currentStep)) {
+    document.querySelector('.err-msg.show')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+  if (currentStep === TOTAL_STEPS - 1) {
+    submitForm();
+    return;
+  }
+  currentStep++;
+  updateUI();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack() {
+  if (currentStep > 0) {
+    currentStep--;
+    updateUI();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+// ── Submit ───────────────────────────────────────────
+function submitForm() {
+  document.getElementById('nav-bar').style.display = 'none';
+  document.getElementById('sec-4').style.display = 'none';
+  document.getElementById('submitting-msg').classList.add('show');
+  document.querySelector('.progress-wrap').style.display = 'none';
+
+  const payload = {
+    timestamp:  new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }),
+    naam:       data.naam        || '',
+    position:   data.position    || '',
+    division:   data.division    || '',
+    tenure:     data.tenure      || '',
+    q1_level:   data.q1level     || '',
+    q1_example: data.q1b         || '',
+    q2_galti:   data.q2          || '',
+    q3_change:  data.q3          || '',
+    q4_company: data.q4          || '',
+    q5_ff:      data.q5          || '',
+    q6_rating:  data.q6          || '',
+    q6_example: data.q6b         || '',
+    q7_mushkil: data.q7          || '',
+    q7_reason:  data.q7b         || '',
+    q8_achieve: data.q8          || '',
+    q9_open:    data.q9          || '',
+  };
+
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => showSuccess())
+  .catch(() => showSuccess()); // no-cors always resolves
+}
+
+function showSuccess() {
+  document.getElementById('submitting-msg').classList.remove('show');
+  const sw = document.getElementById('success-wrap');
+  sw.classList.add('show');
+
+  const rows = [
+    ['Naam', data.naam],
+    ['Position', data.position],
+    ['Division', data.division],
+    ['Tenure', data.tenure],
+    ['Apna Level', data.q1level],
+    ['Customer Rating', (data.q6 || '—') + ' / 5'],
+    ['Sabse Mushkil', data.q7],
+  ];
+  document.getElementById('summary-content').innerHTML = rows
+    .map(([k, v]) =>
+      '<div class="summary-row"><span class="summary-key">' + k + '</span>' +
+      '<span class="summary-val">' + (v || '—') + '</span></div>'
+    ).join('');
+}
+
+// Init
+updateUI();
+</script>
+</body>
+</html>
